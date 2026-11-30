@@ -1,0 +1,99 @@
+# R CMD check do capm em Linux, macOS e Windows, com as versões mais
+# recentes dos pacotes do CRAN.
+#
+# Roda:
+#   - a cada push na main e em todo pull request;
+#   - todo dia 1º do mês (para detectar quebras causadas por atualizações de
+#     dependências, mesmo sem mudanças no código);
+#   - manualmente, pela aba Actions ("Run workflow").
+#
+# Se a execução agendada falhar, o job "avisar-falha" abre (ou comenta em)
+# uma issue com o rótulo "ci-quebrado".
+#
+# Baseado em https://github.com/r-lib/actions/tree/v2/examples
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # 09:17 UTC (06:17 em Brasília) do dia 1º de cada mês
+    - cron: "17 9 1 * *"
+  workflow_dispatch:
+
+name: R-CMD-check
+
+permissions: read-all
+
+jobs:
+  R-CMD-check:
+    runs-on: ${{ matrix.config.os }}
+
+    name: ${{ matrix.config.os }} (${{ matrix.config.r }})
+
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - {os: macos-latest,   r: 'release'}
+          - {os: windows-latest, r: 'release'}
+          - {os: ubuntu-latest,  r: 'devel', http-user-agent: 'release'}
+          - {os: ubuntu-latest,  r: 'release'}
+          - {os: ubuntu-latest,  r: 'oldrel-1'}
+
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      R_KEEP_PKG_SOURCE: yes
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: ${{ matrix.config.r }}
+          http-user-agent: ${{ matrix.config.http-user-agent }}
+          use-public-rspm: true
+
+      # Instala as dependências do DESCRIPTION (versões atuais do CRAN) e as
+      # bibliotecas de sistema do sf (GDAL, GEOS, PROJ) no Linux.
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::rcmdcheck
+          needs: check
+
+      - uses: r-lib/actions/check-r-package@v2
+        with:
+          upload-snapshots: true
+          build_args: 'c("--no-manual")'
+          error-on: '"warning"'
+
+  avisar-falha:
+    needs: R-CMD-check
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Abrir ou atualizar issue
+        run: |
+          gh label create ci-quebrado --color B60205 \
+            --description "Checagem agendada do capm falhou" 2>/dev/null || true
+          numero=$(gh issue list --label ci-quebrado --state open \
+            --json number --jq '.[0].number')
+          corpo="A checagem mensal do capm falhou em $(date -u +%Y-%m-%d).
+
+          Execução: ${RUN_URL}
+
+          Provável causa: alguma dependência (dplyr, ggplot2, sf, survey, FME,
+          deSolve...) foi atualizada no CRAN. Os testes de regressão comparam
+          os resultados com o capm 0.14.0 original; veja no log qual teste
+          quebrou."
+          if [ -n "$numero" ]; then
+            gh issue comment "$numero" --body "$corpo"
+          else
+            gh issue create --title "Checagem mensal do capm falhou" \
+              --label ci-quebrado --body "$corpo"
+          fi
