@@ -15,7 +15,7 @@ SetRanges(pars = NULL, range = 0.1)
 \code{\link{data.frame}} with the complete set of parameter ranges.
 }
 \description{
-Define the minimum and maximum values for parameters whose global sensitivities are to be assessed with \code{\link{CalculateGlobalSens}} or \code{\link{sensRange}} functions.
+Define the minimum and maximum values for parameters whose global sensitivities are to be assessed with \code{\link{CalculateGlobalSens}} or \code{\link[FME]{sensRange}} functions.
 }
 \examples{
 ## IASA model
@@ -41,5 +41,5 @@ Baquero, O. S., Marconcin, S., Rocha, A., & Garcia, R. D. C. M. (2018). Companio
 \url{http://oswaldosantos.github.io/capm}
 }
 \seealso{
-\code{\link{sensRange}} and \code{\link{SolveSI}}.
+\code{\link[FME]{sensRange}} and \code{\link{SolveSI}}.
 }

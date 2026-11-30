@@ -1,5 +1,5 @@
 #' Parameter ranges for global sensitivity analysis
-#' @description Define the minimum and maximum values for parameters whose global sensitivities are to be assessed with \code{\link{CalculateGlobalSens}} or \code{\link{sensRange}} functions.
+#' @description Define the minimum and maximum values for parameters whose global sensitivities are to be assessed with \code{\link{CalculateGlobalSens}} or \code{\link[FME]{sensRange}} functions.
 #' @param pars the same \code{pars} vector used in one of the following functions: \code{\link{SolveSI}} or \code{\link{SolveIASA}}.
 #' @param range scale factor to define the minimum and maximum for each parameter. The default is 0.1, which set the minimum and maximum as 10 percent lesser and greater than the \code{pars} values.
 #' @return \code{\link{data.frame}} with the complete set of parameter ranges.
@@ -10,7 +10,7 @@
 #' Baquero, O. S., Marconcin, S., Rocha, A., & Garcia, R. D. C. M. (2018). Companion animal demography and population management in Pinhais, Brazil. Preventive Veterinary Medicine.
 #' 
 #' \url{http://oswaldosantos.github.io/capm}
-#' @seealso \code{\link{sensRange}} and \code{\link{SolveSI}}.
+#' @seealso \code{\link[FME]{sensRange}} and \code{\link{SolveSI}}.
 #' @export
 #' @examples
 #' ## IASA model

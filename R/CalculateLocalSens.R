@@ -1,9 +1,9 @@
 #' Local sensitivity analysis
-#' @description Wraper for \code{\link{sensFun}} function, which estimates local effect of all model parameters on population size, applying the so-called sensitivity functions. The set of parameters used in any of the following functions can be assessed: \code{\link{SolveIASA}}, \code{\link{SolveSI}} or \code{\link{SolveTC}}.
+#' @description Wraper for \code{\link[FME]{sensFun}} function, which estimates local effect of all model parameters on population size, applying the so-called sensitivity functions. The set of parameters used in any of the following functions can be assessed: \code{\link{SolveIASA}}, \code{\link{SolveSI}} or \code{\link{SolveTC}}.
 #' @param model.out output from one of the previous functions or a \code{\link{list}} with equivalent structure.
 #' @param sensv string with the name of the output variables for which sensitivity are to be estimated.
-#' @details For further arguments of \code{\link{sensFun}}, defaults are used. See the help page of this function for details. Methods for class "sensFun" can be used.
-#' @return a \code{\link{data.frame}} of class \code{\link{sensFun}} containing the sensitivity functions. There is one row for each sensitivity variable at each independent time. The first column \code{x}, contains the time value; the second column \code{var}, the name of the observed variable; and remaining columns have the sensitivity parameters.
+#' @details For further arguments of \code{\link[FME]{sensFun}}, defaults are used. See the help page of this function for details. Methods for class "sensFun" can be used.
+#' @return a \code{\link{data.frame}} of class \code{\link[FME]{sensFun}} containing the sensitivity functions. There is one row for each sensitivity variable at each independent time. The first column \code{x}, contains the time value; the second column \code{var}, the name of the observed variable; and remaining columns have the sensitivity parameters.
 #' @references Soetaert K and Petzoldt T (2010). Inverse modelling, sensitivity and monte carlo analysis in R using package FME. Journal of Statistical Software, 33(3), pp. 1-28.
 #' 
 #' Reichert P and Kfinsch HR (2001). Practical identifiability analysis of large environmental simulation models. Water Resources Research, 37(4), pp.1015-1030.
@@ -11,7 +11,7 @@
 #' Baquero, O. S., Marconcin, S., Rocha, A., & Garcia, R. D. C. M. (2018). Companion animal demography and population management in Pinhais, Brazil. Preventive Veterinary Medicine.
 #' 
 #' \url{http://oswaldosantos.github.io/capm}
-#' @seealso \code{\link{sensRange}}.
+#' @seealso \code{\link[FME]{sensRange}}.
 #' @export
 #' @examples 
 #' ## IASA model

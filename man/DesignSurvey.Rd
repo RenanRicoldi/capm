@@ -25,13 +25,13 @@ DesignSurvey(sample = NULL, psu.ssu = NULL, psu.col = NULL,
 
 \item{cal.N}{population total for the variable to calibrate the estimates. It must be used togheter with \code{cal.col}.}
 
-\item{...}{further arguments passed to \code{\link{svydesign}} function.}
+\item{...}{further arguments passed to \code{\link[survey]{svydesign}} function.}
 }
 \value{
 An object of class survey.design.
 }
 \description{
-A wraper for \code{\link{svydesign}} function from the survey package, to define one of the following survey designs: two-stage cluster, simple (systematic) or stratified. In the first case, weights are calculated considering a sample with probability proportional to size and with replacement for the first stage and a simple random sampling for the second stage. Finite population correction is specified as the population size for each level of sampling.
+A wraper for \code{\link[survey]{svydesign}} function from the survey package, to define one of the following survey designs: two-stage cluster, simple (systematic) or stratified. In the first case, weights are calculated considering a sample with probability proportional to size and with replacement for the first stage and a simple random sampling for the second stage. Finite population correction is specified as the population size for each level of sampling.
 }
 \details{
 For two-stage cluster designs, a PSU appearing in both \code{psu.ssu} and in \code{sample} must have the same identifier. SSU identifiers must be unique but can appear more than once if there is more than one observation per SSU. \code{sample} argument must have just the varibles to be estimated plus the variables required to define the design (two-stage cluster or stratified). \code{cal.col} and \code{cal.N} are needed only if estimates will be calibrated. The calibration is based on a population total.

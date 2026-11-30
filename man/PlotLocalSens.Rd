@@ -22,7 +22,7 @@ PlotLocalSens(local.out = NULL, x.sens = "Time",
 
 \item{label.size}{a number to specify the size of axes labels and text.}
 
-\item{x.axis.angle}{a number with angle of rotation for x axis text. Passed to \code{angle} argument of \code{\link{element_text}}.}
+\item{x.axis.angle}{a number with angle of rotation for x axis text. Passed to \code{angle} argument of \code{\link[ggplot2]{element_text}}.}
 
 \item{type}{a number to define the type of graphical output. \code{1}: importance index L1; \code{2}:  importance index L2; \code{3}: mean of sensitivity functions; \code{5}: minimum of sensitivity functions; and \code{5}: maximum of sensitivity functions; \code{6}: sensitivity functions and all importance indices are ploted.}
 }

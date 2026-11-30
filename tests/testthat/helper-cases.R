@@ -1,3 +1,33 @@
+# Compara um resultado com a referência.
+#   - textos, fatores e lógicos: idênticos;
+#   - números: diferença máxima <= rel * (maior valor absoluto da referência).
+# A tolerância relativa à escala do objeto absorve ruído numérico de
+# integradores e diferenças finitas (deSolve/FME), que muda na 7ª-8ª casa
+# entre versões, mas acusa qualquer mudança real de cálculo.
+expect_same_result <- function(atual, ref, rel = 1e-6) {
+  pick <- function(x, classes) {
+    out <- rapply(list(x), function(v) v, classes = classes, how = "unlist")
+    if (is.null(out)) vector() else out
+  }
+  num_classes <- c("numeric", "integer", "double")
+  chr_classes <- c("character", "logical", "factor")
+
+  testthat::expect_identical(pick(atual, chr_classes), pick(ref, chr_classes))
+
+  na <- as.numeric(pick(atual, num_classes))
+  nr <- as.numeric(pick(ref, num_classes))
+  names(na) <- names(pick(atual, num_classes))
+  names(nr) <- names(pick(ref, num_classes))
+  testthat::expect_identical(names(na), names(nr))
+  testthat::expect_identical(is.na(na), is.na(nr))
+  ok <- !is.na(nr)
+  escala <- max(abs(nr[ok]), 1)
+  dif <- if (any(ok)) max(abs(na[ok] - nr[ok])) else 0
+  testthat::expect_lte(dif, rel * escala,
+                       label = sprintf("diferença máxima (%g)", dif),
+                       expected.label = sprintf("tolerância (%g)", rel * escala))
+}
+
 # Casos de regressão do capm.
 #
 # Cada caso é uma função sem argumentos que roda código do capm e devolve um
@@ -14,6 +44,9 @@
 # Converte saídas em estruturas simples e comparáveis entre versões de
 # dplyr/tibble/ggplot2.
 normalize_output <- function(x) {
+  # Funções (ex.: o modelo guardado em objetos capmModels) não são comparadas:
+  # carregam srcref e ambientes que variam conforme a instalação.
+  if (is.function(x) || is.environment(x)) return(NULL)
   if (inherits(x, "ggplot")) {
     layers <- ggplot2::ggplot_build(x)$data
     return(lapply(layers, function(d) {

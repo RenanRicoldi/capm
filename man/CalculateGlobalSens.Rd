@@ -20,10 +20,10 @@ CalculateGlobalSens(model.out = NULL, ranges = NULL, sensv = NULL,
 A \code{data.frame} (extended by \code{summary.sensRange} when \code{all == TRUE}) containing the parameter set and the corresponding values of the sensitivity output variables.
 }
 \description{
-Wraper for \code{\link{sensRange}} function, which calculates sensitivities of population sizes to parameters used in one of the following functions: \code{\link{SolveIASA}}, \code{\link{SolveSI}} or \code{\link{SolveTC}}.
+Wraper for \code{\link[FME]{sensRange}} function, which calculates sensitivities of population sizes to parameters used in one of the following functions: \code{\link{SolveIASA}}, \code{\link{SolveSI}} or \code{\link{SolveTC}}.
 }
 \details{
-When \code{all} is equal to TRUE, \code{dist} argument in \code{\link{sensRange}} is defined as "latin" and when equal to \code{\link{FALSE}}, as "grid". The \code{num} argument in \code{\link{sensRange}} is defined as 100.
+When \code{all} is equal to TRUE, \code{dist} argument in \code{\link[FME]{sensRange}} is defined as "latin" and when equal to \code{\link{FALSE}}, as "grid". The \code{num} argument in \code{\link[FME]{sensRange}} is defined as 100.
 }
 \examples{
 ## IASA model
@@ -64,5 +64,5 @@ Baquero, O. S., Marconcin, S., Rocha, A., & Garcia, R. D. C. M. (2018). Companio
 \url{http://oswaldosantos.github.io/capm}
 }
 \seealso{
-\code{\link{sensRange}}.
+\code{\link[FME]{sensRange}}.
 }

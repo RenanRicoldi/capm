@@ -7,7 +7,7 @@
 #' @param y.ind string with the name for the y axis of the parameter importance indices.
 #' @param bar.colors any valid specification of a color.
 #' @param label.size a number to specify the size of axes labels and text.
-#' @param x.axis.angle a number with angle of rotation for x axis text. Passed to \code{angle} argument of \code{\link{element_text}}. 
+#' @param x.axis.angle a number with angle of rotation for x axis text. Passed to \code{angle} argument of \code{\link[ggplot2]{element_text}}. 
 #' @details Font size of saved plots is usually different to the font size seen in graphic browsers. Before changing font sizes, see the final result in saved (or preview) plots.
 #' @references Chang W (2012). R Graphics Cookbook. O'Reilly Media, Inc.
 #' 

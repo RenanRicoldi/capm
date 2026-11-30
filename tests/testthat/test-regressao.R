@@ -12,7 +12,6 @@ for (case_name in names(regression_cases)) {
     grDevices::pdf(NULL)
     on.exit(grDevices::dev.off(), add = TRUE)
     atual <- normalize_output(regression_cases[[case_name]]())
-    expect_equal(atual, ref[[case_name]], tolerance = 1e-8,
-                 ignore_attr = TRUE)
+    expect_same_result(atual, ref[[case_name]])
   })
 }

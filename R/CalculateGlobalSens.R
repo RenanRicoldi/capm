@@ -1,10 +1,10 @@
 #' Global sensitivity analysis
-#' @description Wraper for \code{\link{sensRange}} function, which calculates sensitivities of population sizes to parameters used in one of the following functions: \code{\link{SolveIASA}}, \code{\link{SolveSI}} or \code{\link{SolveTC}}.
+#' @description Wraper for \code{\link[FME]{sensRange}} function, which calculates sensitivities of population sizes to parameters used in one of the following functions: \code{\link{SolveIASA}}, \code{\link{SolveSI}} or \code{\link{SolveTC}}.
 #' @param model.out output from one of the previous function or a \code{\link{list}} with equivalent structure.
 #' @param ranges output from the \code{\link{SetRanges}} function applied to the \code{pars} argument used in the function specified in \code{model.out}.
 #' @param sensv string with the name of the output variables for which the sensitivity are to be estimated.
 #' @param all logical. If \code{\link{FALSE}}, sensitivity ranges are calculated for each parameter. If \code{TRUE}, sensitivity ranges are calculated for the combination of all aparameters.
-#' @details When \code{all} is equal to TRUE, \code{dist} argument in \code{\link{sensRange}} is defined as "latin" and when equal to \code{\link{FALSE}}, as "grid". The \code{num} argument in \code{\link{sensRange}} is defined as 100.
+#' @details When \code{all} is equal to TRUE, \code{dist} argument in \code{\link[FME]{sensRange}} is defined as "latin" and when equal to \code{\link{FALSE}}, as "grid". The \code{num} argument in \code{\link[FME]{sensRange}} is defined as 100.
 #' @return A \code{data.frame} (extended by \code{summary.sensRange} when \code{all == TRUE}) containing the parameter set and the corresponding values of the sensitivity output variables.
 #' @references Soetaert K and Petzoldt T (2010). Inverse modelling, sensitivity and monte carlo analysis in R using package FME. Journal of Statistical Software, 33(3), pp. 1-28.
 #' 
@@ -13,7 +13,7 @@
 #' Baquero, O. S., Marconcin, S., Rocha, A., & Garcia, R. D. C. M. (2018). Companion animal demography and population management in Pinhais, Brazil. Preventive Veterinary Medicine.
 #' 
 #' \url{http://oswaldosantos.github.io/capm}
-#' @seealso \code{\link{sensRange}}.
+#' @seealso \code{\link[FME]{sensRange}}.
 #' @export
 #' @examples
 #' ## IASA model
