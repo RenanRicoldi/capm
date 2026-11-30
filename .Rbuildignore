@@ -1,0 +1,7 @@
+^\.github$
+^data-raw$
+^README\.Rmd$
+^\.Rproj\.user$
+^.*\.Rproj$
+^renv$
+^renv\.lock$

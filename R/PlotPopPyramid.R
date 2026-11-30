@@ -64,7 +64,7 @@
 PlotPopPyramid <-  function (dat = NULL, age.col = NULL, sex.col = NULL, str.col = NULL, str.tip = NULL, x.label = "Count", stage.label = "Years", legend.label = "Sterilized", inner.color = "LightBlue", outer.color = "DarkRed", label.size = 13) {
   
   # Workaround to the "no visible binding for global variable" note.
-  sex <- age <- ster <- ..count.. <- NULL
+  sex <- age <- ster <- count <- NULL
   
   if (is.character(age.col)) {
     age.col <- which(names(dat) == age.col)
@@ -117,7 +117,7 @@ PlotPopPyramid <-  function (dat = NULL, age.col = NULL, sex.col = NULL, str.col
     res <- gg_base +
       geom_bar(data = subset(dat, sex == sort(unique(dat$sex))[1])) +
       geom_bar(data = subset(dat, sex == sort(unique(dat$sex))[2]),
-               aes(y = ..count.. * (-1))) + 
+               aes(y = after_stat(count) * (-1))) + 
       scale_y_continuous(name = x.label,
                          breaks = count_ticks,
                          labels = abs(count_ticks),
@@ -141,7 +141,7 @@ PlotPopPyramid <-  function (dat = NULL, age.col = NULL, sex.col = NULL, str.col
     res <- gg_base +
       geom_bar(data = subset(dat, sex == sort(unique(dat$sex))[1])) +
       geom_bar(data = subset(dat, sex == sort(unique(dat$sex))[2]),
-               aes(y = ..count.. * (-1))) + 
+               aes(y = after_stat(count) * (-1))) + 
       scale_y_continuous(name = x.label,
                          breaks = count_ticks,
                          labels = abs(count_ticks),

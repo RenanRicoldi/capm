@@ -12,7 +12,8 @@ capm 0.14.1 (fork de manutenção, 2026-11-30)
   if() sobre vetor de tamanho 3 (bug que estava escondido atrás do anterior).
 
 * Compatibilidade com ggplot2 >= 3.4/4.0: aes_string() trocado por aes(.data[[...]])
-  e size por linewidth em linhas (PlotModels, PlotLocalSens).
+  e size por linewidth em linhas (PlotModels, PlotLocalSens); ..count.. por
+  after_stat(count) (PlotPopPyramid).
 
 * Exemplo de MapkmlPSU usa sf::read_sf().
 

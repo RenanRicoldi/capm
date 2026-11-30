@@ -4,6 +4,8 @@ Title: Companion Animal Population Management
 Depends: R (>= 3.4)
 Imports: deSolve, FME, survey, ggplot2 (>= 3.4.0), dplyr (>= 1.0.0), tidyr, magrittr, grid,
         stats, circlize, utils, sf
+Suggests: testthat (>= 3.1.5)
+Config/testthat/edition: 3
 Description: Quantitative analysis to support companion animal population
     management. Some functions assist survey sampling tasks (calculate sample 
     size for simple and complex designs, select sampling units and estimate 
