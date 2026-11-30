@@ -45,7 +45,7 @@ CalculatePopChange <- function(model.out = NULL, variable = NULL, t1 = NULL, t2 
   }
   if (!is.null(t1) & !is.null(t2)) {
     
-    if (class(model.out) == "summary.sensRange") {
+    if (inherits(model.out, "summary.sensRange")) {
       t.2 <- model.out[model.out$x == t2, c("q05", "Mean", "q95")]
       t.1 <- model.out[model.out$x == t1, "Mean"]
       if (ratio) {
@@ -56,7 +56,7 @@ CalculatePopChange <- function(model.out = NULL, variable = NULL, t1 = NULL, t2 
       } else {
         change <- abs(round(t.2 - t.1, 2))
         net.change <- "decreased"
-        if (t.2 - t.1 > 0) {net.change <- "increased"}
+        if (t.2[["Mean"]] - t.1 > 0) {net.change <- "increased"}
         return(paste0("A t2, ", variable, " will change by ",
                       change[2]," (", change[1], " - ", change[3], ")",
                       ", when compared to t1"))

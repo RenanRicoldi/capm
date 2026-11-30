@@ -23,7 +23,7 @@
 #' @importFrom survey svydesign calibrate svytotal svymean SE deff cv
 #' @importFrom deSolve ode
 #' @importFrom FME sensFun sensRange
-#' @importFrom dplyr filter group_by group_by_ summarise arrange ungroup mutate left_join select select_ transmute n desc
+#' @importFrom dplyr filter group_by summarise arrange ungroup mutate left_join select transmute n desc across all_of
 #' @importFrom tidyr gather
 #' @importFrom magrittr "%>%"
 #' @importFrom grid viewport pushViewport grid.newpage grid.layout

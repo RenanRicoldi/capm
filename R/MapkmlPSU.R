@@ -32,12 +32,12 @@
 #'          id = "CD_GEOCODI")
 #' 
 #' ## Define the shape argument as an object x of class sf.
-#' x <- read_sf(shp_path)
+#' x <- sf::read_sf(shp_path)
 #' MapkmlPSU(shape = x, psu = selected_psu[, "selected_psu"], id = "CD_GEOCODI")
 #' }
 #' 
 MapkmlPSU <- function(shape = NULL, psu = NULL, id = NULL, path = "./psu_maps/") {
-  if (any(class(shape) == 'sf')) {
+  if (inherits(shape, 'sf')) {
     tmp <- shape
   } else {
     tmp <- st_read(shape, quiet = TRUE)

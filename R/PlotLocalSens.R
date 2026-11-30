@@ -52,7 +52,7 @@ PlotLocalSens <- function (local.out = NULL, x.sens = "Time", y.sens = "Sensitiv
   }
   tmp <- gather(local.out[, -2], variable, value, -x)
   loc <- ggplot(tmp, aes(x = x, y = value, colour = variable)) + 
-    geom_line(size = 0.5) + theme(legend.position = "none") + 
+    geom_line(linewidth = 0.5) + theme(legend.position = "none") + 
     xlab(x.sens) + ylab(y.sens)
   ordered.summary <- summary(local.out)[
     order(summary(local.out)[, "L1"], decreasing = T), ]
@@ -65,7 +65,7 @@ PlotLocalSens <- function (local.out = NULL, x.sens = "Time", y.sens = "Sensitiv
   x.axis.lab[which(x.axis.lab =='alpha')] <- expression(alpha)
   for (i in 1:length(coln)) {
     assign(paste0("loc", i),
-           ggplot(tmp1, aes_string(x = "w", y = coln[i])) +
+           ggplot(tmp1, aes(x = .data[["w"]], y = .data[[coln[i]]])) +
              geom_bar(stat = "identity",
                       fill = bar.colors,
                       colour = bar.colors) +

@@ -47,7 +47,7 @@ MapkmlPSU(shape = shp_path,
          id = "CD_GEOCODI")
 
 ## Define the shape argument as an object x of class sf.
-x <- read_sf(shp_path)
+x <- sf::read_sf(shp_path)
 MapkmlPSU(shape = x, psu = selected_psu[, "selected_psu"], id = "CD_GEOCODI")
 }
 

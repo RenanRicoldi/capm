@@ -2,7 +2,7 @@ Package: capm
 Type: Package
 Title: Companion Animal Population Management
 Depends: R (>= 3.4)
-Imports: deSolve, FME, survey, ggplot2, dplyr, tidyr, magrittr, grid,
+Imports: deSolve, FME, survey, ggplot2 (>= 3.4.0), dplyr (>= 1.0.0), tidyr, magrittr, grid,
         stats, circlize, utils, sf
 Description: Quantitative analysis to support companion animal population
     management. Some functions assist survey sampling tasks (calculate sample 
@@ -24,14 +24,11 @@ Authors@R: c(person(given='Oswaldo', family='Santos Baquero',
     email='amaku@usp.br', role="ctb"),
     person(given='Fernando', family='Ferreira',
     email='fferreir@usp.br', role="ctb"))
-Version: 0.14.0
-Date: 2019-10-24
+Version: 0.14.1
+Date: 2026-11-30
 RoxygenNote: 6.1.1
 NeedsCompilation: no
-Packaged: 2019-10-24 16:29:36 UTC; oswaldo
 Author: Oswaldo Santos Baquero [aut, cre],
   Marcos Amaku [ctb],
   Fernando Ferreira [ctb]
 Maintainer: Oswaldo Santos Baquero <baquero@usp.br>
-Repository: CRAN
-Date/Publication: 2019-10-24 16:50:05 UTC

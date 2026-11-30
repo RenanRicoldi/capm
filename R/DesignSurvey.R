@@ -54,7 +54,7 @@ DesignSurvey <- function (sample = NULL, psu.ssu = NULL, psu.col = NULL,
                           ssu.col = NULL, cal.col = NULL, N = NULL,
                           strata = NULL, cal.N = NULL, ...) 
 {
-  if(any(class(sample) == "data.frame")) {
+  if (inherits(sample, "data.frame")) {
     sample <- as.data.frame(sample)
   }
   if (!is.null(psu.ssu)) { # Two-stage cluster design

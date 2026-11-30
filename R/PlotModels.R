@@ -116,7 +116,7 @@
 #' }
 #' 
 PlotModels <- function(model.out = NULL, variable = NULL, col = 'red', col1 = c('cadetblue1', 'yellow', 'red'), col2 = c('blue', 'darkgreen', 'darkred'), x.label = 'Years', y.label = NULL, legend.label = NULL, pop = NULL) {
-  if (class(model.out) != 'capmModels') {
+  if (!inherits(model.out, 'capmModels')) {
     stop('model.out must be of class "capmModels".')
   }
   unit <- NULL
@@ -127,7 +127,7 @@ PlotModels <- function(model.out = NULL, variable = NULL, col = 'red', col1 = c(
     }
     if (ncol(model.out$results) == 3) {
       tmp <- ggplot(model.out$results, 
-                    aes_string(x = 'time', y = variable)) + 
+                    aes(x = .data[['time']], y = .data[[variable]])) + 
         geom_line(colour = col) +
         xlab(x.label) +
         theme_minimal()
@@ -156,8 +156,8 @@ PlotModels <- function(model.out = NULL, variable = NULL, col = 'red', col1 = c(
         }
         ggplot(
           model.out$results, 
-          aes_string(x = 'time', y = 's.rate',
-                     fill = variable)) +
+          aes(x = .data[['time']], y = .data[['s.rate']],
+                     fill = .data[[variable]])) +
           xlab(x.label) + 
           ylab(y.label) +
           geom_raster() + 
@@ -181,8 +181,8 @@ PlotModels <- function(model.out = NULL, variable = NULL, col = 'red', col1 = c(
         }
         ggplot(
           model.out$results, 
-          aes_string(x = 'time', y = 's.rate',
-                     fill = variable)) +
+          aes(x = .data[['time']], y = .data[['s.rate']],
+                     fill = .data[[variable]])) +
           xlab(x.label) + 
           ylab(y.label) +
           geom_raster() +
@@ -209,7 +209,7 @@ PlotModels <- function(model.out = NULL, variable = NULL, col = 'red', col1 = c(
                       '". See the help page of PlotModels.'))
         }
         tmp <- ggplot(model.out$results, 
-                      aes_string(x = 'time', y = variable)) + 
+                      aes(x = .data[['time']], y = .data[[variable]])) + 
           geom_line(colour = col) +
           xlab(x.label) +
           theme_minimal()
@@ -321,8 +321,8 @@ PlotModels <- function(model.out = NULL, variable = NULL, col = 'red', col1 = c(
             assign(paste0('s', i, j), 
                    ggplot(
                      dat,
-                     aes_string(x = 't', y = 's',
-                                fill = variable)) +
+                     aes(x = .data[['t']], y = .data[['s']],
+                                fill = .data[[variable]])) +
                      xlab(x.label) + 
                      ylab(y.label) +
                      ggtitle(paste('v:', unique(model.out$results[, 'v'])[i])) +
@@ -390,7 +390,7 @@ PlotModels <- function(model.out = NULL, variable = NULL, col = 'red', col1 = c(
         }
         if (ncol(model.out$results) == 4) {
           tmp <- ggplot(model.out$results, 
-                        aes_string(x = 'time', y = variable)) + 
+                        aes(x = .data[['time']], y = .data[[variable]])) + 
             geom_line(colour = col) +
             xlab(x.label) +
             theme_minimal()
@@ -433,8 +433,8 @@ PlotModels <- function(model.out = NULL, variable = NULL, col = 'red', col1 = c(
             paste('z =', round(model.out$results[, 'z'], 2))
           ggplot(
             model.out$results,
-            aes_string(x = 'time', y = 'f',
-                       fill = variable)) +
+            aes(x = .data[['time']], y = .data[['f']],
+                       fill = .data[[variable]])) +
             xlab(x.label) + 
             ylab(y.label) +
             geom_raster() + 

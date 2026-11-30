@@ -24,7 +24,7 @@
 #' CalculateStratifiedSampleSize(cbind(str_n, str_mean, str_var))
 #' 
 CalculateStratifiedSampleSize <- function(strata = NULL, x = NULL, conf.level = 0.95, error = 0.1) {
-  if(any(class(strata) == "data.frame")) {
+  if (inherits(strata, "data.frame")) {
     strata <- as.data.frame(strata)
   }
   if(!is.null(x)) {

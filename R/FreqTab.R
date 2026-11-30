@@ -37,12 +37,12 @@ FreqTab <- function(data = NULL, variables = NULL, rnd = 3, decreasing = TRUE, u
   if (is.numeric(variables)) {
     variables = names(data)[variables]
   }
-  data <- select_(data, .dots = variables)
+  data <- select(data, all_of(variables))
   if (!use.na) {
     data <- na.omit(data)
   }
   data <- data %>%
-    group_by_(.dots = variables) %>%
+    group_by(across(all_of(variables))) %>%
     summarise(Count = n()) %>%
     ungroup() %>%
     mutate(Proportion = round(Count / sum(Count), rnd))
