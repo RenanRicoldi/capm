@@ -1,7 +1,7 @@
 # capm: fork de manutenção
 
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/ORG/capm/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ORG/capm/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/RenanRicoldi/capm/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/RenanRicoldi/capm/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 Fork do pacote [`capm`](https://cran.r-project.org/package=capm)
@@ -21,14 +21,14 @@ R e do dplyr. Este fork corrige isso sem mudar nenhum cálculo.
 
 ```r
 # install.packages("pak")
-pak::pak("ORG/capm")
+pak::pak("RenanRicoldi/capm")
 ```
 
 ou
 
 ```r
 # install.packages("remotes")
-remotes::install_github("ORG/capm")
+remotes::install_github("RenanRicoldi/capm")
 ```
 
 O nome do pacote continua `capm`, então os scripts existentes com
@@ -38,7 +38,7 @@ Para travar a versão num projeto, use [renv](https://rstudio.github.io/renv/):
 
 ```r
 renv::init()
-renv::install("ORG/capm")      # ou "ORG/capm@0.14.1" para fixar a tag
+renv::install("RenanRicoldi/capm")      # ou "RenanRicoldi/capm@0.14.1" para fixar a tag
 renv::snapshot()
 ```
 

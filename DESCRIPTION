@@ -19,7 +19,8 @@ Description: Quantitative analysis to support companion animal population
     "Lumley" (2010), "ISBN: 978-0-470-28430-8".
 License: GPL (>= 2)
 LazyData: true
-URL: http://oswaldosantos.github.io/capm
+URL: https://github.com/RenanRicoldi/capm, http://oswaldosantos.github.io/capm
+BugReports: https://github.com/RenanRicoldi/capm/issues
 Authors@R: c(person(given='Oswaldo', family='Santos Baquero',
     email='baquero@usp.br', role=c("aut", "cre")),
     person(given='Marcos', family='Amaku',
