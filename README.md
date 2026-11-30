@@ -38,7 +38,7 @@ Para travar a versão num projeto, use [renv](https://rstudio.github.io/renv/):
 
 ```r
 renv::init()
-renv::install("RenanRicoldi/capm")      # ou "RenanRicoldi/capm@0.14.1" para fixar a tag
+renv::install("RenanRicoldi/capm")      # ou "RenanRicoldi/capm@<commit>" para fixar uma versão
 renv::snapshot()
 ```
 
@@ -53,7 +53,8 @@ renv::snapshot()
 
 Detalhes no [NEWS](NEWS). O histórico do git começa pelas versões publicadas
 no CRAN (0.3 a 0.14.0, a partir de [cran/capm](https://github.com/cran/capm)),
-então `git diff 0.14.0` mostra exatamente o que o fork alterou.
+então `git diff 44f662f` (commit "version 0.14.0") mostra exatamente o que
+o fork alterou.
 
 ## Testes e CI
 
